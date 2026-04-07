@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDA Geoportal</title>
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+  <header class="portal-header">
+    <div class="brand">
+      <img src="/assets/arda-logo.jpeg" alt="ARDA Logo" class="brand-logo">
+      <div class="brand-text">
+        <h1>ARDA Geoportal</h1>
+        <p>Leading by Farming</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <section class="portal-overview">
+      <article class="visual-panel hero-agriculture">
+        <div class="visual-overlay"><h3>Agriculture</h3></div>
+      </article>
+      <article class="visual-panel hero-datascience">
+        <div class="visual-overlay"><h3>Data Science</h3></div>
+      </article>
+      <article class="visual-panel hero-gis">
+        <div class="visual-overlay"><h3>GIS Mapping</h3></div>
+      </article>
+    </section>
+
+    <section class="login-panel">
+      <h3>Sign in to continue</h3>
+      <p class="hint">Use your ARDA email address (`@arda.co.zw`).</p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="student@arda.co.zw" autocomplete="email">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" autocomplete="current-password">
+
+      <button id="loginBtn" type="button">Login</button>
+      <a class="text-link" href="/reset-password.html">Forgot password?</a>
+
+      <hr class="divider">
+      <h3>Create Account</h3>
+      <p class="hint">New ARDA users can create a viewer account here.</p>
+
+      <label for="registerEmail">ARDA Email</label>
+      <input id="registerEmail" type="email" placeholder="student@arda.co.zw" autocomplete="email">
+
+      <label for="registerPassword">Password</label>
+      <input id="registerPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+
+      <label for="registerConfirmPassword">Confirm Password</label>
+      <input id="registerConfirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password">
+
+      <button id="registerBtn" type="button">Create Account</button>
+
+      <div id="status" class="status">Ready.</div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <p>&copy; ARDA PTS 2026, Powered by POSTGRES</p>
+  </footer>
+
+  <script src="/portal.js"></script>
+</body>
+</html>

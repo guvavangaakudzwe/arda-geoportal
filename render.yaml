@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: arda-geoportal
+    runtime: docker
+    dockerfilePath: ./geoportal/Dockerfile
+    plan: standard
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: DB_HOST
+        fromDatabase:
+          name: arda-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: arda-postgres
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: arda-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: arda-postgres
+          property: password
+      - key: DB_NAME
+        value: Geospatial
+      - key: DB_SSL
+        value: "true"
+      - key: AUTH_SECRET
+        sync: false
+      - key: AUTH_TOKEN_TTL_SECONDS
+        value: "28800"
+      - key: AUTH_RESET_TOKEN_TTL_SECONDS
+        value: "1800"
+      - key: AUTH_ALLOWED_DOMAIN
+        value: your-domain.com
+      - key: AUTH_SEED_ADMIN_EMAIL
+        value: admin@your-domain.com
+      - key: AUTH_SEED_ADMIN_PASSWORD
+        sync: false
+      - key: DEFAULT_SCHEMA
+        value: public
+      - key: DEFAULT_GEOM_COLUMN
+        value: geom
+      - key: DEFAULT_ID_COLUMN
+        value: id
+      - key: DEFAULT_NAME_COLUMN
+        value: name
+
+  - type: postgres
+    name: arda-postgres
+    plan: standard
+    ipAllowList: []
+    envVars:
+      - key: POSTGRES_DB
+        value: Geospatial
+      - key: POSTGRES_USER
+        value: postgres
+      - key: POSTGRES_PASSWORD
+        sync: false

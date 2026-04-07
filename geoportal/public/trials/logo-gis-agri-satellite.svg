@@ -1,0 +1,73 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="980" height="280" viewBox="0 0 980 280" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">GIS Agri Intel Analytics logo</title>
+  <desc id="logoDesc">A GIS and satellite-themed logo with a globe, orbiting satellite, and agricultural field motif.</desc>
+
+  <defs>
+    <linearGradient id="bgHint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9f4ed"/>
+      <stop offset="100%" stop-color="#f6fbf7"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7fcf72"/>
+      <stop offset="100%" stop-color="#3b9e4d"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8cda73"/>
+      <stop offset="100%" stop-color="#4aaf59"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2f7d8a"/>
+      <stop offset="100%" stop-color="#4aa7b8"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0c2d2f" flood-opacity="0.16"/>
+    </filter>
+    <clipPath id="globeClip">
+      <circle cx="110" cy="138" r="74"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="280" fill="url(#bgHint)"/>
+
+  <g transform="translate(24,0)" filter="url(#softShadow)">
+    <circle cx="110" cy="138" r="74" fill="#dff1e3" stroke="#5dab65" stroke-width="2.5"/>
+
+    <g clip-path="url(#globeClip)">
+      <path d="M36 176 C56 110, 66 78, 130 66 C126 102, 118 136, 98 170 C88 186, 66 196, 36 176 Z" fill="url(#land)"/>
+      <path d="M118 74 C166 90, 190 126, 184 178 C152 176, 126 160, 110 134 C102 120, 104 92, 118 74 Z" fill="#8ad578"/>
+      <path d="M62 188 C92 164, 126 164, 164 184 C130 214, 98 218, 62 188 Z" fill="url(#field)"/>
+
+      <g stroke="#7ab784" stroke-width="1.5" fill="none" opacity="0.75">
+        <ellipse cx="110" cy="138" rx="62" ry="24"/>
+        <ellipse cx="110" cy="138" rx="62" ry="44"/>
+        <ellipse cx="110" cy="138" rx="62" ry="63"/>
+      </g>
+      <g stroke="#7ab784" stroke-width="1.5" fill="none" opacity="0.75">
+        <ellipse cx="110" cy="138" rx="18" ry="74"/>
+        <ellipse cx="110" cy="138" rx="38" ry="74"/>
+        <ellipse cx="110" cy="138" rx="56" ry="74"/>
+      </g>
+    </g>
+
+    <path d="M34 114 C84 38, 204 34, 232 118" fill="none" stroke="url(#orbit)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="232" cy="118" r="4.5" fill="#2a8799"/>
+
+    <g transform="translate(212,86) rotate(22)">
+      <rect x="0" y="12" width="20" height="12" rx="2" fill="#2e5f70"/>
+      <rect x="-18" y="11" width="16" height="14" rx="1.5" fill="#6db4c3"/>
+      <rect x="22" y="11" width="16" height="14" rx="1.5" fill="#6db4c3"/>
+      <rect x="8" y="6" width="4" height="6" fill="#3a7f8d"/>
+      <path d="M10 24 L2 36 M10 24 L18 36" stroke="#3a7f8d" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <g transform="translate(285,0)">
+    <text x="0" y="132" fill="#0f3b3d" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="1.5">
+      GIS AGRI INTEL ANALYTICS
+    </text>
+    <text x="2" y="176" fill="#2f6768" font-family="Barlow, Segoe UI, Arial, sans-serif" font-size="34" font-weight="500" letter-spacing="0.8">
+      AI + Drone + Satellite Intelligence
+    </text>
+    <line x1="0" y1="212" x2="665" y2="212" stroke="#8cb3ab" stroke-width="2"/>
+  </g>
+</svg>

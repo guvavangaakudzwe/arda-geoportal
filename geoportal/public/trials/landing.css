@@ -1,0 +1,188 @@
+:root {
+  --arda-green: #1f7a3a;
+  --arda-green-deep: #115628;
+  --arda-green-soft: #e7f4ea;
+  --arda-white: #ffffff;
+  --text-main: #13311d;
+  --text-muted: #355844;
+  --line: rgba(17, 86, 40, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Barlow", sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(150deg, #f5fbf6 0%, #ecf6ef 48%, #e4f1e8 100%);
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(140deg, rgba(234, 245, 236, 0.55), rgba(226, 241, 231, 0.55)),
+    url("./assets/backgrounds/agri-production.jpg"),
+    url("./assets/backgrounds/gis-satellite.jpg"),
+    url("./assets/backgrounds/gis-innovation.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: cover, 44vw 58vh, 36vw 44vh, 38vw 44vh;
+  background-position: center, left 2vw top 7vh, right 3vw top 12vh, center bottom 5vh;
+  filter: saturate(1) contrast(0.98);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(31, 122, 58, 0.14), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(17, 86, 40, 0.14), transparent 32%),
+    radial-gradient(circle at 55% 92%, rgba(31, 122, 58, 0.12), transparent 28%);
+}
+
+.portal-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.portal-card {
+  width: min(820px, 100%);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(17, 86, 40, 0.15);
+  padding: 28px;
+  backdrop-filter: blur(2px);
+}
+
+.brand-wrap {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+
+.brand-logo {
+  width: min(180px, 62%);
+  height: auto;
+  display: block;
+}
+
+.brand-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.title-wrap {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.title-wrap h1 {
+  margin: 0;
+  color: var(--arda-green-deep);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.title-wrap p {
+  margin: 10px 0 0;
+  font-size: 1.07rem;
+  color: var(--text-muted);
+}
+
+.action-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.primary-btn {
+  border: 1px solid rgba(17, 86, 40, 0.45);
+  color: #fff;
+  background: linear-gradient(140deg, var(--arda-green), var(--arda-green-deep));
+  box-shadow: 0 8px 20px rgba(17, 86, 40, 0.24);
+}
+
+.secondary-btn {
+  border: 1px solid rgba(17, 86, 40, 0.4);
+  color: var(--arda-green-deep);
+  background: var(--arda-green-soft);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible {
+  outline: 3px solid rgba(31, 122, 58, 0.38);
+  outline-offset: 2px;
+}
+
+.link-info {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fbfffc;
+}
+
+.link-info p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.link-info p + p {
+  margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  body::before {
+    background-size: cover, 94vw 30vh, 94vw 24vh, 94vw 24vh;
+    background-position: center, center top 6vh, center 40vh, center bottom 5vh;
+  }
+
+  .portal-card {
+    padding: 20px;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+}

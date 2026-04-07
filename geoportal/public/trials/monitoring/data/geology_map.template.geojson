@@ -1,0 +1,25 @@
+﻿{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "rock_factor": 0.62,
+        "lithology": "granite",
+        "note": "Template only - replace with real geology polygons and attributes"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [30.70, -17.20],
+            [30.95, -17.20],
+            [30.95, -16.95],
+            [30.70, -16.95],
+            [30.70, -17.20]
+          ]
+        ]
+      }
+    }
+  ]
+}

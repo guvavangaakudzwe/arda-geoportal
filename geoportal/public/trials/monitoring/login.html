@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | AgriGIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./login.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <a class="back-link" href="./index.html">&larr; Back to Home</a>
+      <h1>Login / Signup</h1>
+      <p class="sub">Use your email and password to access the dashboard.</p>
+
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" type="button">Login</button>
+        <button id="tabSignup" class="tab" type="button">Signup</button>
+      </div>
+
+      <form id="authForm" class="form">
+        <label>Email</label>
+        <input id="emailInput" type="email" placeholder="example@domain.com" required />
+
+        <label>Password</label>
+        <input id="passwordInput" type="password" placeholder="Minimum 8 characters" required minlength="8" />
+
+        <button id="submitBtn" type="submit" class="submit">Login</button>
+      </form>
+
+      <button id="forgotBtn" class="forgot" type="button">Forgot password?</button>
+      <div id="recoveryPanel" class="recovery-panel" hidden>
+        <p id="forgotText" class="forgot-text">
+          Enter your email and we will send a secure reset link where you can set your new password.
+        </p>
+        <label for="recoveryEmailInput">Recovery Email</label>
+        <input id="recoveryEmailInput" type="email" placeholder="example@domain.com" />
+        <button id="recoverySubmitBtn" class="submit recovery-submit" type="button">Send reset link</button>
+      </div>
+
+      <p id="status" class="status"></p>
+      <button id="goAppBtn" class="go-app" style="display:none;" type="button">Go to Dashboard</button>
+
+      <section id="adminPanel" class="admin-panel" hidden>
+        <div class="admin-head">
+          <h2>Admin Control Panel</h2>
+          <button id="refreshAdminBtn" class="mini-btn" type="button">Refresh</button>
+        </div>
+        <p class="admin-note">Approve new accounts and monitor password recovery requests.</p>
+
+        <div class="admin-section">
+          <h3>Pending account requests</h3>
+          <div id="pendingUsersList" class="admin-list empty">No pending accounts.</div>
+        </div>
+
+        <div class="admin-section">
+          <h3>Recovery requests (link sent)</h3>
+          <div id="resetRequestsList" class="admin-list empty">No recovery requests yet.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./login.js"></script>
+</body>
+</html>
+

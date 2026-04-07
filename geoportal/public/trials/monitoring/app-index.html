@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriGIS Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app-landing.css" />
+</head>
+<body>
+  <div class="home-shell">
+    <header class="home-nav">
+      <div class="brand">
+        <img class="brand-logo" src="./logo-gis-agri-satellite.svg" alt="GIS Agri Intel Analytics" />
+      </div>
+      <nav class="menu">
+        <a href="#about">About us</a>
+        <a href="#contact">Contact us</a>
+      </nav>
+      <div class="auth-nav">
+        <span id="homeUser" class="home-user">Not logged in</span>
+        <a id="homeLoginBtn" class="ghost-btn" href="./login.html">Login</a>
+        <a id="homeSignupBtn" class="cta-btn" href="./login.html?mode=signup">Signup</a>
+        <button id="homeLogoutBtn" class="ghost-btn" style="display:none;">Logout</button>
+        <button id="openPlatformBtn" class="cta-btn">Open Platform</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>GIS in agriculture powered by AI, drones, and satellite data</h1>
+        <p>Collect field data faster, detect crop stress earlier, and generate practical insights for yield and season planning.</p>
+        <div class="hero-actions">
+          <button id="heroOpenBtn" class="cta-btn big">Go To Dashboard</button>
+          <a class="ghost-link" href="#insights">See Insights</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=80" alt="Agricultural fields viewed in GIS context" />
+      </div>
+    </section>
+
+    <section class="auth-panel" id="account">
+      <h2>Create account to access the app</h2>
+      <p>Use email + password on the dedicated Login page. Dashboard access requires authentication.</p>
+      <div class="auth-actions">
+        <a class="cta-btn" href="./login.html?mode=signup">Signup</a>
+        <a class="ghost-btn" href="./login.html">Login</a>
+      </div>
+    </section>
+
+    <section class="insight-grid" id="insights">
+      <article class="insight-card">
+        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1200&q=80" alt="Drone flying above farmland for data collection" />
+        <div>
+          <h3>Drone Data Collection</h3>
+          <p>Capture high-frequency imagery for stand count, stress detection, and irrigation scouting at field level resolution.</p>
+        </div>
+      </article>
+
+      <article class="insight-card">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="AI analytics dashboard with charts and insights" />
+        <div>
+          <h3>AI-Enhanced Insights</h3>
+          <p>Convert NDVI, moisture, weather, and historical yields into explainable analytics and actionable farm recommendations.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="trusted" id="industries">
+      <h2>Potential clients this app can help</h2>
+      <div class="logo-row">
+        <span>Smallholder farmers</span>
+        <span>Commercial farm managers</span>
+        <span>Farmer cooperatives and associations</span>
+        <span>Agronomists and crop consultants</span>
+        <span>Government extension officers</span>
+        <span>Irrigation and water management officers</span>
+        <span>Agribusiness input suppliers (seed, fertilizer, chemicals)</span>
+        <span>Contract farming companies</span>
+        <span>Crop insurance and agri-finance teams</span>
+        <span>NGOs and development programs supporting farmers</span>
+        <span>Agricultural researchers and universities</span>
+        <span>Drone mapping and GIS service providers</span>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-card">
+        <h3>About us</h3>
+        <p>This application is a GIS crop monitoring platform for agriculture. Users can draw farm boundaries or import farm data, visualize NDVI and moisture layers on satellite imagery, monitor field performance by date, and track each season in one dashboard.</p>
+      </div>
+      <div class="about-card">
+        <h3>What the app does</h3>
+        <p>It combines NDVI, soil moisture, underground moisture potential, weather trends, and yield history to support field status reporting, growth monitoring, and yield prediction. Farmers and agribusiness teams can save fields, compare seasons, and generate practical insights for crop decisions.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="about-card">
+        <h3>Contact us</h3>
+        <p>Email: ngaakudzwe150@gmail.com</p>
+        <p>Phone: +263783416331</p>
+        <p>Office hours: Mon-Fri, 08:00-17:00</p>
+        <a class="cta-btn" href="https://wa.me/263783416331?text=Hello%20Agri%20GIS%20Analytics%2C%20I%20would%20like%20help%20with%20the%20platform." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+      </div>
+      <div class="about-card">
+        <h3>Need help with onboarding?</h3>
+        <p>Share your farm coordinates, boundary files, or season data and our team will help you set up monitoring and reports.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app-landing.js"></script>
+</body>
+</html>

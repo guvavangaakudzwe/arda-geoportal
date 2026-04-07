@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uploaded Maps Library</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>Uploaded Maps Library</h1>
+      <p>Browse and open uploaded map files</p>
+    </div>
+    <div class="auth-inline">
+      <a href="./app.html" class="secondary" style="text-decoration:none;">Back to Map Viewer</a>
+    </div>
+  </header>
+
+  <main class="library-page">
+    <section class="library-toolbar">
+      <input id="librarySearch" type="text" placeholder="Search uploaded maps by name or folder">
+      <select id="libraryCategoryFilter">
+        <option value="all">All Categories</option>
+        <option value="rdi">Rural Development Industrialization Maps</option>
+        <option value="soil">Soil and GIS Maps</option>
+      </select>
+      <button id="refreshLibraryBtn" type="button">Refresh</button>
+    </section>
+
+    <div id="libraryStatus" class="status">Loading uploaded maps...</div>
+
+    <section class="library-grid">
+      <details id="rdiCategoryPanel" class="library-category" open>
+        <summary>Rural Development Industrialization Maps</summary>
+        <div id="rdiMapsList" class="users-list"></div>
+      </details>
+
+      <details id="soilCategoryPanel" class="library-category" open>
+        <summary>Soil and GIS Maps</summary>
+        <details id="harvestCategoryPanel" class="library-category" open>
+          <summary>Harvest Maps</summary>
+          <div id="harvestMapsList" class="users-list"></div>
+        </details>
+        <details id="districtCategoryPanel" class="library-category" open>
+          <summary>District Maps</summary>
+          <div id="districtMapsList" class="users-list"></div>
+        </details>
+        <details id="landUseCategoryPanel" class="library-category" open>
+          <summary>Land Use Maps</summary>
+          <div id="landUseMapsList" class="users-list"></div>
+        </details>
+      </details>
+    </section>
+  </main>
+
+  <script src="./maps-library.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+node_modules/
+.git/
+.env
+npm-debug.log
+nohup-*.out
+nohup-*.err
+*.pid
+.restored_node.pid
+db/*.sql
+data/
+public/node_modules/
+.DS_Store
+Thumbs.db

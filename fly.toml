@@ -1,0 +1,34 @@
+app = "arda-geoportal"
+primary_region = "jnb"
+
+[build]
+dockerfile = "./geoportal/Dockerfile"
+
+[env]
+PORT = "3000"
+DB_SSL = "true"
+
+[[services]]
+internal_port = 3000
+protocol = "tcp"
+
+[[services.ports]]
+port = 80
+handlers = ["http"]
+
+[[services.ports]]
+port = 443
+handlers = ["tls", "http"]
+
+[http_service]
+internal_port = 3000
+
+[[http_service.checks]]
+grace_period = "10s"
+interval = "30s"
+method = "GET"
+path = "/api/health"
+protocol = "http"
+restart_limit = 5
+timeout = "5s"
+type = "http"

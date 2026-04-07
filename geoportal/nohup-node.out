@@ -1,0 +1,6 @@
+
+> backend@1.0.0 start
+> node server.js
+
+ARDA Geoportal running on http://localhost:3000
+Connected to PostgreSQL database "Geospatial" as arda_uploader.

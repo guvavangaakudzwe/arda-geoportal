@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: arda_postgres
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+      POSTGRES_DB: ${DB_NAME:-Geospatial}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - arda
+
+  backend:
+    build:
+      context: ./geoportal
+      dockerfile: Dockerfile
+    container_name: arda_backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-3000}
+      DB_HOST: postgres
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${DB_NAME:-Geospatial}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-change_me}
+      DB_SSL: ${DB_SSL:-false}
+      AUTH_SECRET: ${AUTH_SECRET:-replace_with_long_random_secret}
+      AUTH_TOKEN_TTL_SECONDS: ${AUTH_TOKEN_TTL_SECONDS:-28800}
+      AUTH_RESET_TOKEN_TTL_SECONDS: ${AUTH_RESET_TOKEN_TTL_SECONDS:-1800}
+      AUTH_ALLOWED_DOMAIN: ${AUTH_ALLOWED_DOMAIN:-arda.co.zw}
+      AUTH_SEED_ADMIN_EMAIL: ${AUTH_SEED_ADMIN_EMAIL:-student@arda.co.zw}
+      AUTH_SEED_ADMIN_PASSWORD: ${AUTH_SEED_ADMIN_PASSWORD:-ChangeMe123!}
+      DEFAULT_SCHEMA: ${DEFAULT_SCHEMA:-public}
+      DEFAULT_TABLE: ${DEFAULT_TABLE:-}
+      DEFAULT_GEOM_COLUMN: ${DEFAULT_GEOM_COLUMN:-geom}
+      DEFAULT_ID_COLUMN: ${DEFAULT_ID_COLUMN:-id}
+      DEFAULT_NAME_COLUMN: ${DEFAULT_NAME_COLUMN:-name}
+    volumes:
+      - ./geoportal/data:/app/data
+      - ./geoportal/public:/app/public
+    ports:
+      - "${PORT:-3000}:3000"
+    networks:
+      - arda
+    restart: unless-stopped
+
+  launcher:
+    image: nginx:alpine
+    container_name: arda_launcher
+    volumes:
+      - .:/usr/share/nginx/html:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - arda
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  arda:
+    driver: bridge

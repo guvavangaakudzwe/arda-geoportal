@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="backHomeBtn" type="button" class="icon-btn back-home-btn" title="Back to Home" aria-label="Back to Home">Back Home</button>
+        <div class="field-brand">
+          <div class="mark"></div>
+          <div>
+            <h1 id="fieldName">No field selected</h1>
+            <p id="fieldMeta">Draw a field or import SHP/CSV</p>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <select id="fieldSelect" title="Saved fields" aria-label="Saved fields"></select>
+        <select id="seasonSelect"></select>
+        <span id="userEmail" class="user-chip">Not logged in</span>
+        <button id="loginBtn" class="ghost">Login</button>
+        <button id="signupBtn" class="primary">Signup</button>
+        <button id="logoutBtn" class="ghost" style="display:none;">Logout</button>
+        <button class="ghost ui-btn" data-action="Get overview">Get Overview</button>
+        <button class="primary ui-btn" data-action="Upgrade plan">Upgrade Plan</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="map-frame">
+        <div id="map"></div>
+        <div class="coord-chip" id="coordChip">17.0662 S - 30.8207 E</div>
+
+        <div class="left-tools">
+          <button id="zoomIn">+</button>
+          <button id="zoomOut">-</button>
+          <button id="toggleOverlay">?</button>
+          <button id="fitField">?</button>
+        </div>
+
+        <input type="file" id="shpInput" accept=".shp" hidden />
+        <input type="file" id="csvInput" accept=".csv,text/csv" hidden />
+        <input type="file" id="excelInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+
+        <div class="cloudiness">Cloudiness: <span id="cloudValue">-</span>%</div>
+
+        
+        <div class="map-legend" id="mapLegend">
+          <button class="legend-header" id="legendToggle" type="button" aria-expanded="true" aria-controls="legendBody">
+            <span class="legend-title" id="legendTitle">NDVI Legend</span>
+            <span class="legend-chevron" id="legendChevron">v</span>
+          </button>
+          <div class="legend-body" id="legendBody">
+            <div class="legend-scale">
+              <div class="legend-scale-bar" id="legendScaleBar"></div>
+              <div class="legend-scale-ticks">
+                <span id="legendMin">0.00</span>
+                <span id="legendMax">1.00</span>
+              </div>
+            </div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch0"></span><span id="legendLabel0">0.00-0.10: Very low vegetation</span></div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch1"></span><span id="legendLabel1">0.10-0.20: Bare soil / stressed</span></div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch2"></span><span id="legendLabel2">0.20-0.30: Sparse vegetation</span></div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch3"></span><span id="legendLabel3">0.30-0.40: Early growth</span></div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch4"></span><span id="legendLabel4">0.40-0.50: Moderate canopy</span></div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch5"></span><span id="legendLabel5">0.50-0.60: Healthy vegetation</span></div>
+            <div class="legend-row"><span class="legend-swatch" id="legendSwatch6"></span><span id="legendLabel6">0.60-1.00: Dense vigorous canopy</span></div>
+          </div>
+        </div>
+        <div class="timeline-bar">
+          <button id="prevDate"><</button>
+          <div class="timeline" id="timeline"></div>
+          <button id="nextDate">></button>
+          <button class="next-image-btn" id="nextImageInline">Next image<br><strong id="nextImageDate">-</strong></button>
+        </div>
+      </section>
+
+      <aside class="monitoring-rail">
+        <div class="rail-head">Crop Monitoring</div>
+        <section class="theme-hero">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80" alt="GIS in agriculture with farmland and mapping context" />
+          <p>GIS for Agriculture: monitor fields, growth, and yield decisions.</p>
+        </section>
+
+        <section class="side-tools">
+          <h3>Field Tools</h3>
+          <div class="map-actions">
+            <button id="drawFieldBtn">Draw Field</button>
+            <button id="clearAllFieldsBtn">Clear All Fields</button>
+            <button id="zoomToFieldBtn">Zoom to Selected Field</button>
+            <button id="importShpBtn">Import SHP</button>
+            <button id="importCsvBtn">Import CSV</button>
+            <button id="importExcelBtn">Import Yield Excel</button>
+            <button id="addSeasonBtn">Add Season</button>
+            <button id="cropPlannerBtn">Crop Planner</button>
+            <select id="satSource">
+              <option>Sentinel-2</option>
+              <option>Landsat-9</option>
+            </select>
+            <select id="indexLayer">
+              <option>NDVI</option>
+              <option>NDRE</option>
+              <option>PSRI</option>
+            </select>
+            <select id="overlayMode">
+              <option value="NDVI">Map Overlay: NDVI</option>
+              <option value="SAVI">Map Overlay: SAVI</option>
+              <option value="SOIL_MOISTURE">Map Overlay: Soil Moisture (NDWI)</option>
+              <option value="UNDERGROUND_WATER">Map Overlay: Underground Water Potential</option>
+            </select>
+            <input id="imageryDateInput" type="date" title="Select imagery date" aria-label="Select imagery date" />
+            <button id="imageryDateApplyBtn">Go to imagery date</button>
+            <button id="downloadIndexBtn">Download Index PNG</button>
+            <button id="nextImage">Next image</button>
+          </div>
+        </section>
+
+        <button class="rail-link muted ui-btn" data-action="Summer cropping">Summer cropping</button>
+
+        <details open>
+          <summary>Monitoring</summary>
+          <button class="rail-link ui-btn" data-action="Field status">Field status</button>
+          <button class="rail-link ui-btn" data-action="Land use planning">Land use planning</button>
+          <button class="rail-link ui-btn" data-action="Field activity log">Field activity log</button>
+        </details>
+
+        <details>
+          <summary>Weather</summary>
+          <button class="rail-link ui-btn" data-action="Precipitation">Precipitation</button>
+          <button class="rail-link ui-btn" data-action="Temperature">Temperature</button>
+        </details>
+
+        <details>
+          <summary>Scout tasks</summary>
+          <button class="rail-link ui-btn" data-action="Open tasks">Open tasks</button>
+        </details>
+
+        <details>
+          <summary>Data manager</summary>
+          <button class="rail-link ui-btn" data-action="Upload layers">Upload layers</button>
+        </details>
+</aside>
+    </main>
+
+    <section class="bottom-panel">
+      <div class="panel-tabs">
+        <button class="tab active" data-tab="crop">Crop info</button>
+        <button class="tab" data-tab="status">Field report</button>
+        <button class="tab" data-tab="planner">Crop planner</button>
+        <button class="tab" data-tab="chart">NDVI graph</button>
+        <button class="tab" data-tab="activities">Activities</button>
+      </div>
+
+      <div class="panel-content active" id="panel-crop">
+        <article class="card">
+          <div class="card-head"><h3>Current season</h3></div>
+          <div class="season-form">
+            <label>Season
+              <input id="seasonNameInput" type="text" placeholder="e.g. 25/26 Summer" />
+            </label>
+            <label>Crop
+              <input id="cropInput" type="text" placeholder="e.g. Corn (Maize)" />
+            </label>
+            <label>Variety / Cultivar
+              <input id="cultivarInput" type="text" placeholder="e.g. SC 419" />
+            </label>
+            <label>Sowing date
+              <input id="sowingDateInput" type="date" />
+            </label>
+          </div>
+          <button id="saveSeasonDetailsBtn" class="primary">Save season details</button>
+          <p id="seasonSaveStatus">Season details not saved yet.</p>
+          <p id="ndviValue">NDVI value: -</p>
+          <p id="moistureValue">Soil moisture: -</p>
+          <p id="subsoilValue">Underground moisture potential: -</p>
+          <p id="rainfall30Value">Rainfall (last 30 days): -</p>
+          <p id="temp30Value">Temperature (last 30 days): -</p>
+          <p id="growthValue">Growth rate: -</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Yield prediction</h3>
+            <div class="card-actions">
+              <button id="yieldSyncBtn" class="text-btn">Sync harvest facts</button>
+              <button id="yieldUploadBtn" class="text-btn">Upload actual yield</button>
+              <button id="yieldExportBtn" class="text-btn">Export AI CSV</button>
+              <button id="predictBtn" class="text-btn">Predict now</button>
+            </div>
+          </div>
+          <p id="yieldPred">Predicted yield: -</p>
+          <p id="predInputs">AI model: waiting for prediction</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>System status</h3></div>
+          <p id="riskInfo">Waiting for field data...</p>
+        </article>
+      </div>
+
+
+
+      <div class="panel-content" id="panel-status">
+        <article class="card wide">
+          <div class="card-head"><h3>Field Status Report</h3></div>
+          <div class="report-grid">
+            <p id="statusFieldName">Field: -</p>
+            <p id="statusFieldMeta">Area / Source: -</p>
+            <p id="statusNdvi">NDVI: -</p>
+            <p id="statusMoisture">Soil moisture: -</p>
+            <p id="statusUnderground">Underground moisture: -</p>
+            <p id="statusGrowth">Growth rate: -</p>
+            <p id="statusSummary" class="wide-line">Summary: -</p>
+          </div>
+          <div class="card-head"><h3>Warnings</h3></div>
+          <ul id="statusWarnings" class="status-warnings"></ul>
+        </article>
+      </div>
+
+      <div class="panel-content" id="panel-chart">
+        <article class="card wide">
+          <div class="card-head"><h3>NDVI and Growth Rate by Date</h3><button id="downloadChartBtn" class="text-btn">Download PNG</button></div>
+          <canvas id="trendChart" height="140"></canvas>
+        </article>
+      </div>
+
+
+
+      <div class="panel-content" id="panel-planner">
+        <article class="card wide">
+          <div class="card-head"><h3>Harvest Planner</h3></div>
+          <p id="plannerFieldStatus">Selected field: none. Please select a field first.</p>
+          <div class="planner-form">
+            <label>Crop type
+              <select id="plannerCrop">
+                <option value="Corn (Maize)">Corn (Maize)</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Soybean">Soybean</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Sorghum">Sorghum</option>
+                <option value="Sunflower">Sunflower</option>
+                <option value="Rice">Rice</option>
+              </select>
+            </label>
+            <label>Variety / Cultivar
+              <input id="plannerVariety" type="text" placeholder="e.g. SC 419, medium maturity" />
+            </label>
+            <label>Planting date
+              <input id="plannerPlantDate" type="date" />
+            </label>
+            <label>Season name
+              <input id="plannerSeasonName" type="text" placeholder="e.g. 25/26 Summer" />
+            </label>
+          </div>
+          <div class="planner-actions">
+            <button id="plannerEstimateBtn" class="primary">Estimate Harvest</button>
+            <button id="plannerSaveSeasonBtn" class="ghost">Save As Season</button>
+          </div>
+          <p id="plannerHarvestDate">Expected harvest date: -</p>
+          <p id="plannerHarvestWindow">Harvest window: -</p>
+          <p id="plannerMaturityDays">Estimated maturity: -</p>
+          <p id="plannerModelNote">Model note: enter crop, variety, and planting date to generate forecast.</p>
+        </article>
+      </div>
+
+      <div class="panel-content" id="panel-activities">
+        <article class="card wide">
+          <div class="card-head"><h3>Activities</h3></div>
+          <ul class="activity-list" id="activityList"></ul>
+        </article>
+        <article class="card wide" id="recentProjectsCard">
+          <div class="card-head"><h3>Recent projects</h3></div>
+          <div id="recentProjectsOutput" class="recent-projects-output">No recent projects started yet.</div>
+        </article>
+        <article class="card wide" id="weatherCard">
+          <div class="card-head"><h3>Weather Outlook (7 days)</h3></div>
+          <div id="weatherOutput" class="weather-output">Click Precipitation or Temperature under Weather to load the last 7 days and expected next 7 days for the selected field.</div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+
+  <div id="appModal" class="app-modal" aria-hidden="true">
+    <div class="app-modal-card" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <h3 id="appModalTitle">Dialog</h3>
+      <p id="appModalMessage" class="app-modal-message"></p>
+      <div id="appModalBody" class="app-modal-body"></div>
+      <div class="app-modal-actions">
+        <button id="appModalCancel" type="button" class="ghost">Cancel</button>
+        <button id="appModalOk" type="button" class="primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./app.js?v=20260312-ndvi-speed6"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

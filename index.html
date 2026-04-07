@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDA Geoportal Launcher</title>
+  <style>
+    :root {
+      --bg: #f6fbf7;
+      --panel: #ffffff;
+      --line: #c9ded0;
+      --text: #143222;
+      --muted: #537160;
+      --primary: #1c7a3b;
+      --primary-dark: #125528;
+      --primary-soft: #ebf7ee;
+      --danger: #b42318;
+      --shadow: 0 18px 44px rgba(18, 85, 40, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(28, 122, 59, 0.12), transparent 36%),
+        radial-gradient(circle at top right, rgba(18, 85, 40, 0.08), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      border-top: 6px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #edf7ef 100%);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 26px rgba(18, 85, 40, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(18, 85, 40, 0.14);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: var(--primary-dark);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+
+    .hero-card,
+    .form-card,
+    .help-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 28px;
+      background:
+        linear-gradient(130deg, rgba(12, 63, 28, 0.9), rgba(28, 122, 59, 0.76)),
+        url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80") center/cover;
+      color: #f7fff8;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 12px;
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .hero-card p {
+      margin: 0;
+      max-width: 620px;
+      line-height: 1.6;
+      color: rgba(247, 255, 248, 0.92);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .form-card {
+      padding: 22px;
+      border-top: 4px solid var(--primary);
+      display: grid;
+      gap: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(28, 122, 59, 0.14);
+    }
+
+    button,
+    .link-button {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 120ms ease, background 120ms ease;
+    }
+
+    button:hover,
+    .link-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .secondary {
+      background: #edf7ef;
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    .secondary:hover {
+      background: #dff0e4;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .message {
+      min-height: 46px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--line);
+      color: var(--primary-dark);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .message.error {
+      background: #fff1f0;
+      border-color: #f0c5c2;
+      color: var(--danger);
+    }
+
+    .support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .help-card {
+      padding: 20px;
+    }
+
+    .help-card h3 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+    }
+
+    .help-card p,
+    .help-card li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .help-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding: 16px 0 8px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .support,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: 280px;
+      }
+
+      .brand h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="geoportal/public/assets/arda-logo.jpeg" alt="ARDA logo" class="brand-logo">
+        <div>
+          <h1>ARDA Geoportal</h1>
+          <p>Green-and-white launcher for the live PostgreSQL geoportal</p>
+        </div>
+      </div>
+      <div id="serverStatus" class="status-pill">Checking server...</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-card">
+        <h2>Access the live ARDA geoportal from this folder.</h2>
+        <p>
+          This page now connects to the running Node/PostgreSQL application. You can create an
+          account here, sign in, and open the real geoportal viewer backed by PostGIS data.
+        </p>
+        <div class="cta-row">
+          <a class="link-button" href="http://127.0.0.1:3000/app.html" target="_blank" rel="noreferrer">Open Viewer</a>
+          <a class="link-button secondary" href="http://127.0.0.1:3000/" target="_blank" rel="noreferrer">Open App Home</a>
+        </div>
+      </article>
+
+      <section class="form-card">
+        <div>
+          <h2 class="section-title">Sign In</h2>
+          <p class="section-copy">Use your ARDA email address to open the geoportal viewer.</p>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="name@arda.co.zw" autocomplete="email">
+          </div>
+          <div>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+          </div>
+        </div>
+
+        <button id="loginBtn" type="button">Sign In</button>
+
+        <div>
+          <h2 class="section-title">Create Account</h2>
+          <p class="section-copy">New users are created in the live backend and signed in immediately after registration.</p>
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label for="registerEmail">ARDA Email</label>
+            <input id="registerEmail" type="email" placeholder="name@arda.co.zw" autocomplete="email">
+          </div>
+          <div class="split">
+            <div>
+              <label for="registerPassword">Password</label>
+              <input id="registerPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+            </div>
+            <div>
+              <label for="registerConfirmPassword">Confirm Password</label>
+              <input id="registerConfirmPassword" type="password" placeholder="Repeat password" autocomplete="new-password">
+            </div>
+          </div>
+        </div>
+
+        <button id="registerBtn" type="button">Create Account and Open Viewer</button>
+        <a class="link-button secondary" href="http://127.0.0.1:3000/reset-password.html" target="_blank" rel="noreferrer">Reset Password</a>
+
+        <div id="message" class="message">Ready.</div>
+      </section>
+    </section>
+
+    <section class="support">
+      <article class="help-card">
+        <h3>How This Works</h3>
+        <ul>
+          <li>This root page talks to the live app at <code>http://127.0.0.1:3000</code>.</li>
+          <li>Accounts are created in the backend JSON user store used by the geoportal.</li>
+          <li>After successful login or registration, you are redirected to the map viewer.</li>
+        </ul>
+      </article>
+
+      <article class="help-card">
+        <h3>If Nothing Opens</h3>
+        <ul>
+          <li>Start the backend from <code>geoportal</code> using <code>npm.cmd start</code>.</li>
+          <li>Use an email ending with <code>@arda.co.zw</code>.</li>
+          <li>If the server is down, this page will show that in the status badge above.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="footer">ARDA Geoportal launcher connected to PostgreSQL/PostGIS</div>
+  </main>
+
+  <script>
+    const API_BASE = 'http://127.0.0.1:3000';
+    const VIEWER_URL = `${API_BASE}/app.html`;
+    const HOME_URL = `${API_BASE}/`;
+
+    const serverStatusEl = document.getElementById('serverStatus');
+    const messageEl = document.getElementById('message');
+    const loginEmailEl = document.getElementById('loginEmail');
+    const loginPasswordEl = document.getElementById('loginPassword');
+    const registerEmailEl = document.getElementById('registerEmail');
+    const registerPasswordEl = document.getElementById('registerPassword');
+    const registerConfirmPasswordEl = document.getElementById('registerConfirmPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+
+    const setMessage = (text, isError = false) => {
+      messageEl.textContent = text;
+      messageEl.classList.toggle('error', isError);
+    };
+
+    const setServerBadge = (text, isError = false) => {
+      serverStatusEl.textContent = text;
+      serverStatusEl.style.background = isError ? '#fff1f0' : '#ebf7ee';
+      serverStatusEl.style.borderColor = isError ? '#f0c5c2' : '#c9ded0';
+      serverStatusEl.style.color = isError ? '#b42318' : '#125528';
+    };
+
+    const apiFetch = async (path, options = {}) => {
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {}),
+        },
+      });
+
+      const text = await response.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { message: text || 'Unexpected server response.' };
+      }
+
+      if (!response.ok) {
+        throw new Error(data.message || `Request failed with ${response.status}`);
+      }
+
+      return data;
+    };
+
+    const checkServer = async () => {
+      try {
+        const result = await apiFetch('/api/health');
+        setServerBadge(`Server online: ${result.database.name}`);
+      } catch (error) {
+        setServerBadge('Server offline', true);
+        setMessage(`The geoportal backend is not reachable at ${API_BASE}. Start it with "npm.cmd start" inside the geoportal folder.`, true);
+      }
+    };
+
+    const redirectToViewer = (token) => {
+      window.location.href = `${VIEWER_URL}?token=${encodeURIComponent(token)}`;
+    };
+
+    const login = async () => {
+      const email = loginEmailEl.value.trim().toLowerCase();
+      const password = loginPasswordEl.value;
+
+      if (!email.endsWith('@arda.co.zw')) {
+        setMessage('Use an ARDA email ending with @arda.co.zw.', true);
+        return;
+      }
+
+      if (!password) {
+        setMessage('Enter your password.', true);
+        return;
+      }
+
+      try {
+        setMessage('Signing in...');
+        const result = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+        setMessage('Login successful. Opening viewer...');
+        redirectToViewer(result.token);
+      } catch (error) {
+        setMessage(error.message, true);
+      }
+    };
+
+    const register = async () => {
+      const email = registerEmailEl.value.trim().toLowerCase();
+      const password = registerPasswordEl.value;
+      const confirmPassword = registerConfirmPasswordEl.value;
+
+      if (!email.endsWith('@arda.co.zw')) {
+        setMessage('Account email must end with @arda.co.zw.', true);
+        return;
+      }
+
+      if (password.length < 8) {
+        setMessage('Password must be at least 8 characters long.', true);
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        setMessage('Passwords do not match.', true);
+        return;
+      }
+
+      try {
+        setMessage('Creating account...');
+        await apiFetch('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+        setMessage('Account created. Signing you in...');
+        const result = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+        redirectToViewer(result.token);
+      } catch (error) {
+        setMessage(error.message, true);
+      }
+    };
+
+    loginBtn.addEventListener('click', login);
+    registerBtn.addEventListener('click', register);
+
+    loginPasswordEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') login();
+    });
+
+    registerConfirmPasswordEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') register();
+    });
+
+    checkServer();
+  </script>
+</body>
+</html>

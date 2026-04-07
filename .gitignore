@@ -1,0 +1,15 @@
+node_modules/
+.git/
+geoportal/node_modules/
+geoportal/data/
+*.log
+.env
+.DS_Store
+
+node_modules/
+geoportal/node_modules/
+geoportal/google-chrome-stable_current_amd64.deb
+installers/PostgreSQL_18.3_64bit_Setup.exe
+.env
+.DS_Store
+*.log

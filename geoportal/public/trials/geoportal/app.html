@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARDA Geoportal Viewer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>ARDA Geoportal Viewer</h1>
+      <p>Geospatial Decision Support for Agriculture</p>
+    </div>
+    <div class="auth-inline">
+      <span id="userInfo">Not signed in</span>
+      <button id="logoutBtn" class="secondary" type="button">Logout</button>
+    </div>
+  </header>
+
+  <section class="hero-strip">
+    <article class="hero-card agriculture">
+      <div class="overlay">
+        <h3>Agriculture</h3>
+        <p>Crop zones, irrigation schemes, and soil-linked planning.</p>
+      </div>
+    </article>
+  </section>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="control-card fetch-card">
+        <h2>Fetch Data</h2>
+
+        <label for="dataset">Select Database</label>
+        <select id="dataset"></select>
+
+        <label id="nameFilterLabel" for="nameFilter">Irrigation Scheme</label>
+        <select id="nameFilter">
+          <option value="">All schemes</option>
+        </select>
+
+        <label for="provinceFilter">Province</label>
+        <select id="provinceFilter">
+          <option value="">All provinces</option>
+        </select>
+
+        <label for="districtFilter">District</label>
+        <select id="districtFilter">
+          <option value="">All districts</option>
+        </select>
+
+        <label for="basemap">Basemap</label>
+        <select id="basemap">
+          <option value="none">None (No Tile Basemap)</option>
+          <option value="hybrid">Hybrid (Imagery + Labels)</option>
+          <option value="sentinel">Sentinel-2</option>
+          <option value="imagery">Satellite Imagery</option>
+          <option value="osm">OpenStreetMap</option>
+        </select>
+
+        <button id="loadAllSchemesBtn" type="button">Load All Schemes</button>
+        <button id="loadBtn" type="button" class="hidden">Load Layer</button>
+        <div id="status" class="status">Ready.</div>
+      </section>
+
+      <section class="control-card raster-card">
+        <h2>Maps</h2>
+        <div class="hidden">
+          <label for="rasterSchema">Raster Schema</label>
+          <input id="rasterSchema" type="text" value="arda">
+
+          <label for="rasterTable">Raster Table</label>
+          <input id="rasterTable" type="text" value="raster_images">
+
+          <label for="rasterColumn">Raster Column</label>
+          <input id="rasterColumn" type="text" value="rast">
+        </div>
+
+        <button id="loadRasterMapsBtn" type="button" class="secondary">Search Uploaded Maps</button>
+        <label for="mapCategory">Map Category</label>
+        <select id="mapCategory">
+          <option value="">All map categories</option>
+          <option value="RURAL DEVELOPMENT INDUSTRIALIZATION MAPS">Rural Development Industrialization Maps</option>
+          <option value="SOIL AND GIS MAPS">Soil and GIS Maps</option>
+        </select>
+        <label for="mapSearch">Search Map</label>
+        <input id="mapSearch" type="text" placeholder="Search PDF/JPEG map name and press Enter">
+        <button id="hideRasterMapBtn" type="button" class="secondary">Clear Map Results</button>
+        <div id="rasterMapsList" class="users-list"></div>
+
+        <button id="syncLibraryBtn" type="button" class="secondary">Refresh Uploaded Library</button>
+        <a href="/maps-library.html" class="secondary maps-library-link">Open Uploaded Maps</a>
+
+        <details id="uploadedDocumentsPanel" class="library-panel">
+          <summary>Landuse Reports</summary>
+          <div class="user-actions">
+            <button id="showDocumentsBtn" type="button" class="secondary">Landuse Reports</button>
+          </div>
+          <div id="uploadedDocumentsList" class="users-list"></div>
+        </details>
+
+        <section id="stylePanel">
+          <h2>Layer Style (Editor/Admin)</h2>
+          <label for="strokeColor">Stroke Color</label>
+          <input id="strokeColor" type="color" value="#0b6a6a">
+
+          <label for="fillColor">Fill Color</label>
+          <input id="fillColor" type="color" value="#29b7b7">
+
+          <label for="strokeWidth">Stroke Width</label>
+          <input id="strokeWidth" type="number" min="1" max="12" value="2">
+
+          <label for="fillOpacity">Fill Opacity (0-1)</label>
+          <input id="fillOpacity" type="number" min="0" max="1" step="0.1" value="0.3">
+
+          <label for="pointRadius">Point Radius</label>
+          <input id="pointRadius" type="number" min="2" max="20" value="6">
+
+          <label for="pointFillOpacity">Point Fill Opacity (0-1)</label>
+          <input id="pointFillOpacity" type="number" min="0" max="1" step="0.1" value="0.9">
+
+          <button id="saveStyleBtn" type="button">Save Style</button>
+        </section>
+      </section>
+
+      <section id="adminPanel" class="control-card admin-panel hidden">
+        <h2>Admin Access</h2>
+        <label for="newUserEmail">User Email</label>
+        <input id="newUserEmail" type="email" placeholder="person@arda.co.zw">
+
+        <label for="newUserPassword">Temporary Password</label>
+        <input id="newUserPassword" type="text" placeholder="Min 8 chars">
+
+        <label for="newUserRole">Role</label>
+        <select id="newUserRole">
+          <option value="viewer">Viewer</option>
+          <option value="editor">Editor</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button id="createUserBtn" type="button">Create User</button>
+        <button id="refreshUsersBtn" type="button" class="secondary">Refresh Users</button>
+
+        <div id="usersList" class="users-list"></div>
+
+        <hr class="divider">
+
+        <h2>Database Connection</h2>
+        <div id="dbProfileStatus" class="status">Loading database profile...</div>
+
+        <label for="dbHost">Host</label>
+        <input id="dbHost" type="text" placeholder="196.43.99.154">
+
+        <label for="dbPort">Port</label>
+        <input id="dbPort" type="number" min="1" max="65535" value="5432">
+
+        <label for="dbName">Database</label>
+        <input id="dbName" type="text" placeholder="Geospatial">
+
+        <label for="dbUser">User</label>
+        <input id="dbUser" type="text" placeholder="arda">
+
+        <label for="dbPassword">Password</label>
+        <input id="dbPassword" type="password" placeholder="Leave blank to keep saved password">
+
+        <label for="dbSsl">SSL</label>
+        <select id="dbSsl">
+          <option value="true">Enabled</option>
+          <option value="false">Disabled</option>
+        </select>
+
+        <label for="dbSchema">Default Schema</label>
+        <input id="dbSchema" type="text" placeholder="arda">
+
+        <label for="dbDefaultTable">Default Table (optional)</label>
+        <input id="dbDefaultTable" type="text" placeholder="Leave blank to auto-select from dropdown">
+
+        <label for="dbGeomColumn">Geometry Column</label>
+        <input id="dbGeomColumn" type="text" value="geom">
+
+        <label for="dbIdColumn">ID Column</label>
+        <input id="dbIdColumn" type="text" value="id">
+
+        <label for="dbNameColumn">Name Column</label>
+        <input id="dbNameColumn" type="text" value="name">
+
+        <label for="dbPropertyColumns">Property Columns (optional, comma separated)</label>
+        <input id="dbPropertyColumns" type="text" placeholder="Leave blank to auto-detect">
+
+        <div class="user-actions">
+          <button id="testDbProfileBtn" type="button" class="secondary">Test Connection</button>
+          <button id="saveDbProfileBtn" type="button">Save Connection</button>
+        </div>
+
+        <hr class="divider">
+
+        <h2>Upload GeoJSON To PostGIS</h2>
+        <label for="geojsonSchema">Target Schema</label>
+        <input id="geojsonSchema" type="text" placeholder="arda">
+
+        <label for="geojsonTableName">Table Name</label>
+        <input id="geojsonTableName" type="text" placeholder="new_dataset_name">
+
+        <label for="geojsonFile">GeoJSON File</label>
+        <input id="geojsonFile" type="file" accept=".geojson,.json,application/geo+json,application/json">
+
+        <label class="checkbox-row" for="geojsonOverwrite">
+          <input id="geojsonOverwrite" type="checkbox">
+          <span>Overwrite existing table if it already exists</span>
+        </label>
+
+        <label class="checkbox-row" for="geojsonMakeDefault">
+          <input id="geojsonMakeDefault" type="checkbox">
+          <span>Make uploaded dataset the default layer</span>
+        </label>
+
+        <button id="uploadGeojsonBtn" type="button">Upload GeoJSON</button>
+        <div id="geojsonUploadStatus" class="status">Ready to upload an admin-approved GeoJSON file.</div>
+
+        <hr class="divider">
+
+        <h2>Upload CSV To PostgreSQL</h2>
+        <label for="csvSchema">Target Schema</label>
+        <input id="csvSchema" type="text" placeholder="arda">
+
+        <label for="csvTableName">Table Name</label>
+        <input id="csvTableName" type="text" placeholder="csv_dataset_name">
+
+        <label for="csvFile">CSV File</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+
+        <label for="csvLatitudeColumn">Latitude Column (optional)</label>
+        <input id="csvLatitudeColumn" type="text" placeholder="latitude">
+
+        <label for="csvLongitudeColumn">Longitude Column (optional)</label>
+        <input id="csvLongitudeColumn" type="text" placeholder="longitude">
+
+        <label class="checkbox-row" for="csvOverwrite">
+          <input id="csvOverwrite" type="checkbox">
+          <span>Overwrite existing table if it already exists</span>
+        </label>
+
+        <label class="checkbox-row" for="csvMakeDefault">
+          <input id="csvMakeDefault" type="checkbox">
+          <span>Make CSV layer the default map when geometry is created</span>
+        </label>
+
+        <button id="uploadCsvBtn" type="button">Upload CSV</button>
+        <div id="csvUploadStatus" class="status">Upload CSV files directly into PostgreSQL tables.</div>
+
+        <hr class="divider">
+
+        <h2>Upload Shapefile To PostGIS</h2>
+        <label for="shapeSchema">Target Schema</label>
+        <input id="shapeSchema" type="text" placeholder="arda">
+
+        <label for="shapeTableName">Table Name</label>
+        <input id="shapeTableName" type="text" placeholder="shape_dataset_name">
+
+        <label for="shapeSrid">SRID</label>
+        <input id="shapeSrid" type="number" min="0" step="1" value="4326">
+
+        <label for="shapeFiles">Shapefile Parts</label>
+        <input id="shapeFiles" type="file" accept=".shp,.dbf,.shx,.prj,.cpg" multiple>
+        <div class="hint">Upload the `.shp`, `.dbf`, and `.shx` files together. `.prj` and `.cpg` are optional.</div>
+
+        <label class="checkbox-row" for="shapeOverwrite">
+          <input id="shapeOverwrite" type="checkbox">
+          <span>Overwrite existing table if it already exists</span>
+        </label>
+
+        <label class="checkbox-row" for="shapeMakeDefault">
+          <input id="shapeMakeDefault" type="checkbox">
+          <span>Make shapefile layer the default map</span>
+        </label>
+
+        <button id="uploadShapefileBtn" type="button">Upload Shapefile</button>
+        <div id="shapeUploadStatus" class="status">Import shapefile components directly into PostGIS.</div>
+
+        <hr class="divider">
+
+        <h2>Upload GeoTIFF To PostGIS Raster</h2>
+        <label for="rasterImportSchema">Target Schema</label>
+        <input id="rasterImportSchema" type="text" placeholder="arda">
+
+        <label for="rasterImportTableName">Raster Table Name</label>
+        <input id="rasterImportTableName" type="text" placeholder="uploaded_raster_maps">
+
+        <label for="rasterImportSrid">SRID (optional)</label>
+        <input id="rasterImportSrid" type="number" min="0" step="1" value="4326">
+
+        <label for="rasterImportFiles">GeoTIFF File</label>
+        <input id="rasterImportFiles" type="file" accept=".tif,.tiff,image/tiff" multiple>
+
+        <label class="checkbox-row" for="rasterImportOverwrite">
+          <input id="rasterImportOverwrite" type="checkbox">
+          <span>Overwrite existing raster table if it already exists</span>
+        </label>
+
+        <button id="uploadRasterBtn" type="button">Upload GeoTIFF</button>
+        <div id="rasterUploadStatus" class="status">Import GeoTIFF files directly into PostGIS raster tables.</div>
+
+        <hr class="divider">
+
+        <h2>Store Images And Documents In PostgreSQL</h2>
+        <label for="dbAssetTitle">Shared Title (optional)</label>
+        <input id="dbAssetTitle" type="text" placeholder="Leave blank to use each file name">
+
+        <label for="dbAssetLibraryKind">Show In Viewer As</label>
+        <select id="dbAssetLibraryKind">
+          <option value="map">Map</option>
+          <option value="document">Document</option>
+        </select>
+
+        <label for="dbAssetClassification">Classification</label>
+        <select id="dbAssetClassification">
+          <option value="RURAL DEVELOPMENT INDUSTRIALIZATION MAPS">Rural Development Industrialization Maps</option>
+          <option value="SOIL AND GIS MAPS">Soil and GIS Maps</option>
+          <option value="Landuse Reports">Landuse Reports</option>
+        </select>
+
+        <label for="dbAssetSubClassification">Sub Classification (optional)</label>
+        <input id="dbAssetSubClassification" type="text" placeholder="Optional folder/group name">
+
+        <label for="dbAssetFiles">Images / Documents</label>
+        <input id="dbAssetFiles" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.rtf,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.bmp,.svg" multiple>
+
+        <button id="uploadDbAssetsBtn" type="button">Store In Database</button>
+        <div id="dbAssetUploadStatus" class="status">Upload images/documents into PostgreSQL and show them under Maps or Documents.</div>
+
+        <div class="user-actions">
+          <button id="refreshDbAssetsBtn" type="button" class="secondary">Refresh Stored Files</button>
+        </div>
+        <div id="dbAssetsList" class="users-list"></div>
+      </section>
+
+      <div class="hidden">
+        <label for="nameColumn">Name Column</label>
+        <input id="nameColumn" type="text" value="name">
+
+        <label for="propertyColumns">Columns (optional, comma separated)</label>
+        <input id="propertyColumns" type="text" placeholder="Leave blank to include all except geo/fid/type/model">
+
+        <label for="searchText">Search Text</label>
+        <input id="searchText" type="text" placeholder="Search by name, province, district, or extra columns">
+
+        <label for="limit">Feature Limit</label>
+        <input id="limit" type="number" min="1" max="10000" value="2000">
+      </div>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./geoportal-app.js"></script>
+</body>
+</html>
